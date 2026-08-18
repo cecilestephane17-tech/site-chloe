@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CURT'S — Crochet & Mode féminine</title>
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --encre:#241C1A;
+  --ivoire:#FAF5EF;
+  --ivoire2:#F2E7DC;
+  --framboise:#8E2F4C;
+  --framboise-fonce:#6E223B;
+  --rose:#E9C9CE;
+  --rose-clair:#F6E7EA;
+  --laiton:#A98545;
+  --gris:#8C817A;
+  --serif:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans:'Jost', 'Century Gothic', system-ui, -apple-system, sans-serif;
+  --scallop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='9'%3E%3Cpath d='M0 0 a10 10 0 0 0 20 0' fill='%23A98545'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ivoire);color:var(--encre);
+  font-family:var(--sans);font-weight:300;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;line-height:1.08}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+.eyebrow{
+  font-family:var(--sans);font-size:.72rem;font-weight:500;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--framboise);
+}
+.scallop{height:9px;background:var(--scallop) repeat-x;opacity:.9}
+
+/* ---------- Header ---------- */
+header{
+  position:sticky;top:0;z-index:40;background:rgba(250,245,239,.9);
+  backdrop-filter:blur(8px);border-bottom:1px solid rgba(36,28,26,.08);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0}
+.brand{font-family:var(--serif);font-size:1.7rem;font-weight:600;letter-spacing:.18em;color:var(--encre)}
+.brand span{color:var(--framboise)}
+.menu{display:flex;gap:2rem;align-items:center}
+.menu a{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--encre);padding:.2rem 0;position:relative}
+.menu a::after{content:"";position:absolute;left:0;bottom:-3px;width:0;height:1px;background:var(--framboise);transition:width .3s}
+.menu a:hover::after{width:100%}
+.panier-btn{
+  display:inline-flex;align-items:center;gap:.5rem;background:none;border:1px solid var(--encre);
+  color:var(--encre);font-family:var(--sans);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.55rem .9rem;cursor:pointer;transition:.25s;border-radius:2px;
+}
+.panier-btn:hover{background:var(--encre);color:var(--ivoire)}
+.panier-btn .count{
+  background:var(--framboise);color:#fff;border-radius:999px;min-width:1.25rem;height:1.25rem;
+  display:inline-grid;place-items:center;font-size:.7rem;padding:0 .35rem;
+}
+.burger{display:none;background:none;border:none;cursor:pointer;padding:.4rem}
+.burger span{display:block;width:22px;height:2px;background:var(--encre);margin:4px 0}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(120% 90% at 85% 10%, var(--rose-clair) 0%, transparent 55%),
+  radial-gradient(90% 80% at 0% 100%, #F4E9DE 0%, transparent 60%),
+  var(--ivoire);
+}
+.hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;padding:4.5rem 0 4rem}
+.hero-titre{font-size:clamp(3.6rem,11vw,7.5rem);letter-spacing:.06em;font-weight:600}
+.hero-titre em{font-style:italic;color:var(--framboise)}
+.hero-sous{font-family:var(--serif);font-size:clamp(1.2rem,2.4vw,1.7rem);font-style:italic;color:var(--gris);margin:.4rem 0 1.6rem;max-width:34ch}
+.hero-scallop{width:180px;margin:.2rem 0 1.4rem}
+.cta-row{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;font-family:var(--sans);font-size:.82rem;
+  letter-spacing:.14em;text-transform:uppercase;padding:.9rem 1.5rem;cursor:pointer;border-radius:2px;
+  border:1px solid var(--framboise);transition:.25s;
+}
+.btn-plein{background:var(--framboise);color:#fff}
+.btn-plein:hover{background:var(--framboise-fonce);border-color:var(--framboise-fonce)}
+.btn-vide{background:transparent;color:var(--framboise)}
+.btn-vide:hover{background:var(--framboise);color:#fff}
+.hero-visuel{
+  aspect-ratio:3/4;border-radius:4px;position:relative;overflow:hidden;
+  background:linear-gradient(150deg,var(--rose) 0%,var(--ivoire2) 100%);
+  border:1px solid rgba(169,133,69,.35);
+}
+.hero-visuel img{width:100%;height:100%;object-fit:cover}
+.hero-visuel.hero-logo{display:flex;align-items:center;justify-content:center;padding:8%}
+.hero-visuel.hero-logo img.logo-mark{width:100%;height:100%;object-fit:contain;border-radius:2px}
+.hero-visuel .filet{position:absolute;inset:12px;border:1px solid rgba(255,255,255,.55);pointer-events:none}
+.hero-visuel .note{
+  position:absolute;bottom:16px;left:16px;right:16px;text-align:center;padding:.5rem .8rem;
+  font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--framboise);
+  background:rgba(250,245,239,.88);border-radius:2px;
+}
+
+/* ---------- Univers ---------- */
+.section{padding:4.5rem 0}
+.section-tete{text-align:center;max-width:52ch;margin:0 auto 2.6rem}
+.section-tete h2{font-size:clamp(2rem,4.5vw,3rem);margin:.5rem 0}
+.univers{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.uni-carte{
+  position:relative;border:1px solid rgba(36,28,26,.12);border-radius:4px;padding:2rem 1.6rem;
+  background:var(--ivoire);transition:.3s;overflow:hidden;
+}
+.uni-carte::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,var(--rose-clair),transparent);opacity:0;transition:.3s}
+.uni-carte:hover{transform:translateY(-4px);border-color:var(--laiton)}
+.uni-carte:hover::before{opacity:1}
+.uni-carte>*{position:relative}
+.uni-num{font-family:var(--serif);font-size:1rem;color:var(--laiton);font-style:italic}
+.uni-carte h3{font-size:1.7rem;margin:.3rem 0 .6rem}
+.uni-carte p{font-size:.92rem;color:var(--gris);margin:0 0 1.2rem}
+.uni-carte a{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--framboise);border-bottom:1px solid var(--framboise);padding-bottom:2px}
+
+/* ---------- Sections produits ---------- */
+.alt{background:var(--ivoire2)}
+.filtres{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.2rem}
+.chip{
+  font-family:var(--sans);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.5rem 1.1rem;border:1px solid rgba(36,28,26,.2);background:transparent;color:var(--encre);
+  border-radius:999px;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--framboise);color:var(--framboise)}
+.chip.actif{background:var(--framboise);border-color:var(--framboise);color:#fff}
+.grille{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.carte{background:var(--ivoire);border:1px solid rgba(36,28,26,.09);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;transition:.3s}
+.carte:hover{transform:translateY(-4px);box-shadow:0 16px 34px -22px rgba(36,28,26,.45)}
+.carte-img{aspect-ratio:4/5;position:relative;overflow:hidden;background:linear-gradient(150deg,var(--rose-clair),var(--ivoire2))}
+.carte-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.carte:hover .carte-img img{transform:scale(1.045)}
+.carte-img.vide{display:grid;place-items:center}
+.carte-img.vide::after{content:"C";font-family:var(--serif);font-size:3.4rem;color:rgba(142,47,76,.16);font-weight:600}
+.carte-img.vide .ph{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.carte-tag{position:absolute;top:10px;left:10px;background:rgba(250,245,239,.92);color:var(--framboise);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .6rem;border-radius:999px}
+.carte-collection{position:absolute;top:10px;right:10px;background:var(--framboise);color:#fff;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .55rem;border-radius:999px}
+.carte-corps{padding:1rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.carte-nom{font-family:var(--serif);font-size:1.25rem;font-weight:500}
+.carte-note{font-size:.78rem;color:var(--gris);font-style:italic;margin-top:-.3rem}
+.carte-bas{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.carte-prix{font-family:var(--sans);font-weight:500;font-size:.95rem;color:var(--encre)}
+.carte-prix.demande{color:var(--gris);font-style:italic;font-family:var(--serif);font-size:.95rem}
+.btn-ajout{
+  font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--encre);background:transparent;color:var(--encre);padding:.5rem .8rem;
+  border-radius:2px;cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.btn-ajout:hover{background:var(--encre);color:var(--ivoire)}
+.btn-ajout.demande{border-color:var(--framboise);color:var(--framboise)}
+.btn-ajout.demande:hover{background:var(--framboise);color:#fff}
+
+/* ---------- Sur mesure ---------- */
+.mesure{background:var(--framboise);color:var(--ivoire);position:relative;overflow:hidden}
+.mesure .scallop{background:var(--scallop) repeat-x;filter:brightness(0) invert(1);opacity:.55}
+.mesure-in{display:grid;grid-template-columns:1.2fr .8fr;gap:2.5rem;align-items:center;padding:4rem 0}
+.mesure h2{color:#fff;font-size:clamp(2rem,4.5vw,3.2rem)}
+.mesure .eyebrow{color:var(--rose)}
+.mesure p{color:rgba(255,255,255,.85);max-width:46ch}
+.mesure .btn-wa{background:#fff;color:var(--framboise);border:none}
+.mesure .btn-wa:hover{background:var(--rose-clair)}
+.mesure-liste{list-style:none;padding:0;margin:0;display:grid;gap:.9rem}
+.mesure-liste li{font-family:var(--serif);font-size:1.3rem;font-style:italic;padding-left:1.4rem;position:relative}
+.mesure-liste li::before{content:"";position:absolute;left:0;top:.7em;width:.6rem;height:.6rem;border-radius:999px;background:var(--laiton)}
+
+/* ---------- Photo d'inspiration (commande sur mesure à partir d'une image) ---------- */
+.inspi{background:var(--ivoire2)}
+.inspi-in{display:grid;grid-template-columns:.85fr 1.15fr;gap:2.8rem;align-items:center}
+.inspi-carte{
+  background:var(--ivoire);border:1px solid rgba(36,28,26,.12);border-radius:6px;padding:1.8rem;
+}
+.depose{
+  display:block;border:1.5px dashed rgba(142,47,76,.4);border-radius:6px;padding:1.6rem 1rem;text-align:center;
+  cursor:pointer;transition:.2s;position:relative;background:rgba(233,201,206,.12);
+}
+.depose:hover{border-color:var(--framboise);background:rgba(233,201,206,.25)}
+.depose input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.depose-icone{width:34px;height:34px;margin:0 auto .7rem;color:var(--framboise)}
+.depose-txt{font-size:.85rem;color:var(--gris)}
+.depose-txt strong{color:var(--framboise);font-weight:500}
+.apercu-photo{display:none;margin-top:1.1rem;align-items:center;gap:.9rem;text-align:left}
+.apercu-photo.actif{display:flex}
+.apercu-photo img{width:64px;height:80px;object-fit:cover;border-radius:3px;border:1px solid rgba(36,28,26,.15)}
+.apercu-photo .nom-fichier{font-size:.82rem;color:var(--encre);word-break:break-all}
+.apercu-photo button{background:none;border:none;color:var(--gris);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;margin-top:.3rem}
+.apercu-photo button:hover{color:var(--framboise)}
+.inspi-carte textarea{
+  width:100%;margin-top:1.1rem;padding:.7rem .8rem;border:1px solid rgba(36,28,26,.2);border-radius:3px;
+  font-family:var(--sans);font-size:.88rem;color:var(--encre);background:#fff;resize:vertical;min-height:70px;
+}
+.inspi-carte textarea::placeholder{color:var(--gris)}
+.inspi-rappel{
+  margin-top:1rem;font-size:.76rem;color:var(--gris);background:rgba(169,133,69,.1);
+  border-left:2px solid var(--laiton);padding:.6rem .8rem;line-height:1.5;
+}
+.inspi-carte .btn{width:100%;justify-content:center;margin-top:1.1rem}
+
+/* ---------- Footer ---------- */
+footer{background:var(--encre);color:var(--ivoire);padding:3.5rem 0 2rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+footer .brand{color:#fff}
+footer p,footer a{color:rgba(250,245,239,.72);font-size:.9rem}
+footer h4{font-family:var(--sans);font-weight:500;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;margin:0 0 1rem;color:var(--rose)}
+.foot-wa{display:inline-flex;align-items:center;gap:.5rem;color:#fff;font-family:var(--serif);font-size:1.5rem;margin-top:.3rem}
+.foot-bas{margin-top:2.5rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.12);font-size:.78rem;color:rgba(250,245,239,.55);text-align:center}
+
+/* ---------- Panier (tiroir) ---------- */
+.overlay{position:fixed;inset:0;background:rgba(36,28,26,.45);opacity:0;pointer-events:none;transition:.3s;z-index:60}
+.overlay.ouvert{opacity:1;pointer-events:auto}
+.tiroir{
+  position:fixed;top:0;right:0;height:100%;width:min(440px,92vw);background:var(--ivoire);z-index:70;
+  transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;
+  box-shadow:-20px 0 50px -30px rgba(0,0,0,.5);
+}
+.tiroir.ouvert{transform:translateX(0)}
+.tiroir-tete{display:flex;align-items:center;justify-content:space-between;padding:1.3rem 1.5rem;border-bottom:1px solid rgba(36,28,26,.1);flex:none}
+.tiroir-tete h3{font-size:1.5rem}
+.fermer{background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--encre);line-height:1}
+.tiroir-corps{flex:1;overflow-y:auto;padding:1rem 1.5rem}
+.vide-msg{text-align:center;color:var(--gris);font-family:var(--serif);font-style:italic;font-size:1.15rem;margin-top:3rem}
+.ligne{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(36,28,26,.08)}
+.ligne-img{width:64px;height:80px;flex:none;border-radius:3px;background:linear-gradient(150deg,var(--rose-clair),var(--ivoire2));overflow:hidden;display:grid;place-items:center}
+.ligne-img img{width:100%;height:100%;object-fit:cover}
+.ligne-img span{font-family:var(--serif);color:rgba(142,47,76,.3);font-size:1.4rem}
+.ligne-info{flex:1;min-width:0}
+.ligne-nom{font-family:var(--serif);font-size:1.15rem}
+.ligne-prix{color:var(--gris);font-size:.85rem;margin-bottom:.4rem}
+.qte{display:inline-flex;align-items:center;border:1px solid rgba(36,28,26,.2);border-radius:2px}
+.qte button{width:26px;height:26px;background:none;border:none;cursor:pointer;font-size:1rem;color:var(--encre)}
+.qte span{width:30px;text-align:center;font-size:.85rem}
+.ligne-suppr{background:none;border:none;color:var(--gris);cursor:pointer;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-left:.6rem}
+.ligne-suppr:hover{color:var(--framboise)}
+.tiroir-pied{border-top:1px solid rgba(36,28,26,.12);padding:1.2rem 1.5rem;background:var(--ivoire2);flex:none;max-height:60vh;overflow-y:auto}
+.champ-liv{margin-bottom:.9rem}
+.champ-liv label{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin-bottom:.4rem}
+.champ-liv select,.champ-liv input[type="text"]{
+  width:100%;padding:.6rem .7rem;border:1px solid rgba(36,28,26,.25);background:#fff;
+  font-family:var(--sans);font-size:.88rem;border-radius:2px;color:var(--encre);
+}
+.mode-liv{display:flex;gap:.5rem;margin-bottom:.9rem}
+.mode-liv button{
+  flex:1;padding:.55rem .5rem;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid rgba(36,28,26,.25);background:#fff;color:var(--encre);border-radius:2px;cursor:pointer;transition:.2s;
+}
+.mode-liv button.actif{background:var(--encre);border-color:var(--encre);color:var(--ivoire)}
+.btn-position{
+  width:100%;margin-top:.5rem;padding:.55rem .6rem;font-size:.74rem;letter-spacing:.06em;
+  border:1px solid var(--laiton);background:rgba(169,133,69,.08);color:var(--laiton-txt,#7A6231);
+  border-radius:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.4rem;transition:.2s;
+}
+.btn-position:hover{background:rgba(169,133,69,.18)}
+.btn-position svg{width:14px;height:14px}
+.position-ok{font-size:.76rem;color:#3D7A4E;margin-top:.4rem;display:none;align-items:center;gap:.3rem}
+.position-ok.actif{display:flex}
+.total-lignes{display:grid;gap:.35rem;margin-bottom:1rem;font-size:.92rem}
+.total-lignes .r{display:flex;justify-content:space-between}
+.total-lignes .grand{font-family:var(--serif);font-size:1.35rem;font-weight:600;padding-top:.5rem;border-top:1px solid rgba(36,28,26,.15)}
+.btn-commander{width:100%;justify-content:center;background:#25D366;border:none;color:#0b3d1f;font-weight:600}
+.btn-commander:hover{background:#1fbb59}
+.btn-commander:disabled{opacity:.4;cursor:not-allowed}
+.creneau-autre{display:none;margin-top:.5rem}
+.creneau-autre.actif{display:block}
+
+/* ---------- WhatsApp flottant ---------- */
+.wa-float{
+  position:fixed;bottom:22px;right:22px;z-index:50;width:58px;height:58px;border-radius:999px;
+  background:#25D366;display:grid;place-items:center;box-shadow:0 10px 28px -8px rgba(37,211,102,.7);
+  transition:.25s;
+}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+
+/* ---------- Focus & motion ---------- */
+:focus-visible{outline:2px solid var(--framboise);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Responsive ---------- */
+@media(max-width:900px){
+  .hero-in{grid-template-columns:1fr;gap:1.5rem}
+  .hero-visuel{max-width:360px}
+  .univers{grid-template-columns:1fr}
+  .grille{grid-template-columns:repeat(2,1fr)}
+  .mesure-in{grid-template-columns:1fr}
+  .inspi-in{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .menu{display:none}
+  .burger{display:block}
+  .menu.ouvert{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:1rem;background:var(--ivoire);padding:1.2rem 6vw;border-bottom:1px solid rgba(36,28,26,.1)}
+}
+@media(max-width:520px){
+  .grille{grid-template-columns:1fr 1fr;gap:.9rem}
+  .carte-nom{font-size:1.05rem}
+  .brand{font-size:1.35rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <div class="wrap nav">
+    <a href="#accueil" class="brand">CURT<span>'</span>S</a>
+    <nav class="menu" id="menu">
+      <a href="#crochet">Crochet</a>
+      <a href="#mode">Mode</a>
+      <a href="#surmesure">Sur mesure</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:.6rem">
+      <button class="panier-btn" onclick="ouvrirPanier()">Panier <span class="count" id="compteur">0</span></button>
+      <button class="burger" onclick="document.getElementById('menu').classList.toggle('ouvert')" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="accueil">
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow">Maison de crochet &amp; mode féminine</p>
+      <h1 class="hero-titre">CURT<em>'</em>S</h1>
+      <div class="scallop hero-scallop"></div>
+      <p class="hero-sous">Le fait-main d'exception rencontre la mode qui vous ressemble.</p>
+      <div class="cta-row">
+        <a href="#crochet" class="btn btn-plein">Découvrir le crochet</a>
+        <a href="#mode" class="btn btn-vide">Explorer la mode</a>
+      </div>
+    </div>
+    <div class="hero-visuel hero-logo">
+      <img src="images/logo.jpg" alt="CURT'S Universe — L'Univers de l'Excellence" class="logo-mark">
+      <div class="filet"></div>
+      <div class="note">Chaque pièce est crochetée à la main</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== UNIVERS ===================== -->
+<section class="section" id="univers">
+  <div class="wrap">
+    <div class="section-tete">
+      <p class="eyebrow">Trois univers, une même exigence</p>
+      <h2>Explorez la maison CURT'S</h2>
+    </div>
+    <div class="univers">
+      <div class="uni-carte">
+        <div class="uni-num">— Volet I</div>
+        <h3>Crochet</h3>
+        <p>Sacs à main haut de gamme, chapeaux et accessoires chics, entièrement crochetés à la main.</p>
+        <a href="#crochet">Voir la collection</a>
+      </div>
+      <div class="uni-carte">
+        <div class="uni-num">— Volet II</div>
+        <h3>Mode</h3>
+        <p>Bikinis, ensembles, pulls et chemises en crochet, pour une allure affirmée.</p>
+        <a href="#mode">Voir la collection</a>
+      </div>
+      <div class="uni-carte">
+        <div class="uni-num">— Volet III</div>
+        <h3>Sur mesure</h3>
+        <p>Une pièce imaginée rien que pour vous, crochetée sur commande selon vos envies.</p>
+        <a href="#surmesure">Commander sur mesure</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CROCHET ===================== -->
+<section class="section alt" id="crochet">
+  <div class="wrap">
+    <div class="section-tete">
+      <p class="eyebrow">Volet I — Fait main</p>
+      <h2>Le crochet CURT'S</h2>
+    </div>
+    <div class="filtres" id="filtres-crochet"></div>
+    <div class="grille" id="grille-crochet"></div>
+  </div>
+</section>
+
+<!-- ===================== MODE ===================== -->
+<section class="section" id="mode">
+  <div class="wrap">
+    <div class="section-tete">
+      <p class="eyebrow">Volet II — Prêt-à-porter</p>
+      <h2>La mode CURT'S</h2>
+    </div>
+    <div class="filtres" id="filtres-mode"></div>
+    <div class="grille" id="grille-mode"></div>
+  </div>
+</section>
+
+<!-- ===================== SUR MESURE ===================== -->
+<section class="mesure" id="surmesure">
+  <div class="scallop"></div>
+  <div class="wrap mesure-in">
+    <div>
+      <p class="eyebrow">Volet III — Créations personnalisées</p>
+      <h2>Imaginez-la, nous la crochetons</h2>
+      <p>Une couleur précise, un modèle unique, un cadeau qui n'existe nulle part ailleurs&nbsp;? Décrivez-nous votre idée sur WhatsApp&nbsp;: nous vous conseillons, chiffrons la pièce et la réalisons rien que pour vous.</p>
+      <div class="cta-row" style="margin-top:1.4rem">
+        <a href="https://wa.me/237690117179?text=Bonjour%20CURT'S%2C%20je%20souhaite%20une%20cr%C3%A9ation%20sur%20mesure." target="_blank" rel="noopener" class="btn btn-wa">Commander sur mesure</a>
+      </div>
+    </div>
+    <ul class="mesure-liste">
+      <li>Choix des couleurs</li>
+      <li>Modèle unique</li>
+      <li>Aux bonnes dimensions</li>
+      <li>Pièce cadeau</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== PHOTO D'INSPIRATION ===================== -->
+<section class="section inspi" id="inspiration">
+  <div class="wrap inspi-in">
+    <div>
+      <p class="eyebrow">Vous avez vu un modèle quelque part&nbsp;?</p>
+      <h2>Envoyez-nous la photo</h2>
+      <p style="color:var(--gris);margin-top:.9rem;max-width:42ch">
+        Une photo trouvée sur Pinterest, Instagram, ou prise dans la rue&nbsp;? Déposez-la ci-contre,
+        ajoutez un mot sur ce que vous voulez, et nous reproduisons le modèle rien que pour vous.
+      </p>
+    </div>
+    <div class="inspi-carte">
+      <label class="depose" for="fichier-inspi">
+        <svg class="depose-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        <div class="depose-txt"><strong>Cliquez pour choisir une photo</strong><br>ou glissez-la ici — JPG, PNG</div>
+        <input type="file" id="fichier-inspi" accept="image/*" onchange="previsualiser(event)">
+      </label>
+      <div class="apercu-photo" id="apercu-photo">
+        <img id="apercu-img" src="" alt="">
+        <div>
+          <div class="nom-fichier" id="apercu-nom"></div>
+          <button type="button" onclick="retirerPhoto()">Retirer</button>
+        </div>
+      </div>
+      <textarea id="inspi-message" placeholder="Dites-nous-en un peu plus : couleurs souhaitées, taille, pour qui c'est…"></textarea>
+      <div class="inspi-rappel">
+        En cliquant ci-dessous, WhatsApp s'ouvre avec un message déjà prêt.
+        <strong>Il ne restera qu'à joindre votre photo</strong> dans la conversation — WhatsApp ne permet pas
+        de l'envoyer automatiquement depuis un site.
+      </div>
+      <button type="button" class="btn btn-plein" onclick="envoyerInspiration()">Envoyer ma photo sur WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER / CONTACT ===================== -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">CURT<span style="color:var(--rose)">'</span>S</div>
+        <p style="margin-top:.8rem">Crochet fait main &amp; mode féminine. Chaque pièce est choisie ou créée avec soin, pour des femmes qui aiment se distinguer.</p>
+      </div>
+      <div>
+        <h4>Commander</h4>
+        <p>Écrivez-nous sur WhatsApp pour toute commande ou question.</p>
+        <a class="foot-wa" href="https://wa.me/237690117179" target="_blank" rel="noopener">690 117 179</a>
+      </div>
+      <div>
+        <h4>Livraison</h4>
+        <p>Livraison partout au Cameroun.<br>Retrait en boutique possible.<br>Paiement à la commande via Mobile Money.</p>
+      </div>
+    </div>
+    <div class="foot-bas">© <span id="annee"></span> CURT'S — Tous droits réservés.</div>
+  </div>
+</footer>
+
+<!-- ===================== PANIER ===================== -->
+<div class="overlay" id="overlay" onclick="fermerPanier()"></div>
+<aside class="tiroir" id="tiroir" aria-label="Panier">
+  <div class="tiroir-tete">
+    <h3>Votre panier</h3>
+    <button class="fermer" onclick="fermerPanier()" aria-label="Fermer">&times;</button>
+  </div>
+  <div class="tiroir-corps" id="tiroir-corps"></div>
+  <div class="tiroir-pied">
+    <div class="champ-liv">
+      <label>Comment récupérez-vous votre commande ?</label>
+      <div class="mode-liv" id="mode-liv"></div>
+    </div>
+    <div class="champ-liv" id="bloc-ville">
+      <label for="ville">Ville de livraison</label>
+      <select id="ville" onchange="rendrePanier()"></select>
+    </div>
+    <div class="champ-liv" id="bloc-adresse">
+      <label for="adresse">Adresse / quartier / repère</label>
+      <input type="text" id="adresse" placeholder="Ex. Biyem-Assi, non loin de la pharmacie…">
+      <button type="button" class="btn-position" onclick="capturerPosition()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Utiliser ma position actuelle
+      </button>
+      <div class="position-ok" id="position-ok">✓ Position enregistrée — elle sera jointe au message</div>
+    </div>
+    <div class="champ-liv">
+      <label for="creneau">Créneau souhaité</label>
+      <select id="creneau" onchange="document.getElementById('creneau-autre-bloc').classList.toggle('actif', this.value==='autre')"></select>
+      <div class="creneau-autre" id="creneau-autre-bloc">
+        <input type="text" id="creneau-autre" placeholder="Précisez le jour et l'heure qui vous conviennent">
+      </div>
+    </div>
+    <div class="total-lignes">
+      <div class="r"><span>Sous-total</span><span id="sous-total">0 FCFA</span></div>
+      <div class="r"><span>Livraison</span><span id="frais-liv">0 FCFA</span></div>
+      <div class="r grand"><span>Total</span><span id="grand-total">0 FCFA</span></div>
+    </div>
+    <button class="btn btn-commander" id="btn-commander" onclick="commanderWhatsApp()">Commander sur WhatsApp</button>
+  </div>
+</aside>
+
+<!-- ===================== WhatsApp flottant ===================== -->
+<a class="wa-float" href="https://wa.me/237690117179?text=Bonjour%20CURT'S%2C%20j'aimerais%20passer%20une%20commande." target="_blank" rel="noopener" aria-label="Contacter sur WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.599 5.393l-.999 3.648 3.899-1.34zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<script>
+/* =========================================================================
+   CATALOGUE
+   -------------------------------------------------------------------------
+   Pour fixer un prix : remplace  prix: null  par  prix: 15000  (un nombre,
+   sans espace ni "FCFA"). Tant que prix est à null, la fiche affiche
+   "Prix sur demande" avec un bouton WhatsApp au lieu d'un panier.
+   collection: optionnel — donne le même nom à plusieurs articles pour
+   qu'un badge "Collection" apparaisse dessus (ex. un bikini + un chapeau
+   assortis).
+   ========================================================================= */
+const PRODUITS = [
+  // ---- CROCHET : Sacs à main ----
+  {id:'sac1', nom:"Sac Granny Square", prix:null, image:'images/sac-grannysquare.jpg', univers:'crochet', cat:'Sacs à main'},
+  {id:'sac2', nom:"Sac seau à franges", prix:null, image:'images/sac-frange.jpg', univers:'crochet', cat:'Sacs à main'},
+
+  // ---- CROCHET : Chapeaux ----
+  {id:'ch1', nom:"Bonnet pêche", prix:null, image:'images/bonnet-peche.jpg', univers:'crochet', cat:'Chapeaux'},
+  {id:'ch2', nom:"Chapeau bucket ciel & rouge", prix:null, image:'images/bucket-ciel-rouge.jpg', univers:'crochet', cat:'Chapeaux'},
+  {id:'ch3', nom:"Chapeau bucket granny rouge", prix:null, image:'images/bucket-grannysquare-rouge.jpg', univers:'crochet', cat:'Chapeaux'},
+  {id:'ch6', nom:"Chapeau bucket marine & noeud", prix:null, image:'images/bucket-marine-noeud.jpg', univers:'crochet', cat:'Chapeaux'},
+  {id:'ch7', nom:"Bonnet violet ruché", prix:null, image:'images/bonnet-violet.jpg', univers:'crochet', cat:'Chapeaux'},
+  {id:'ch8', nom:"Chapeau bucket bordeaux & menthe", prix:null, image:'images/bucket-bordeaux.jpg', univers:'crochet', cat:'Chapeaux', collection:'Bordeaux & Menthe'},
+
+  // ---- CROCHET : Accessoires ----
+  {id:'ac1', nom:"Snood tricolore", prix:null, image:'images/snood-tricolore.jpg', univers:'crochet', cat:'Accessoires'},
+
+  // ---- MODE : Bikini ----
+  {id:'bk1', nom:"Bikini Bordeaux & Menthe", prix:null, image:'images/bikini-bordeaux-menthe.jpg', univers:'mode', cat:'Bikini', collection:'Bordeaux & Menthe'},
+
+  // ---- MODE : Ensemble ----
+  {id:'en1', nom:"Ensemble Bordeaux & Menthe", prix:null, image:'images/ensemble-bordeaux-menthe.jpg', univers:'mode', cat:'Ensemble', collection:'Bordeaux & Menthe'},
+
+  // ---- MODE : Pulls ----
+  {id:'pu1', nom:"Pull rayé bleu & blanc", prix:null, image:'images/pull-raye-bleu.jpg', univers:'mode', cat:'Pulls'},
+  {id:'pu2', nom:"Cardigan Grand-mère marron", prix:null, image:'images/cardigan-marron.jpg', univers:'mode', cat:'Pulls'},
+
+  // ---- MODE : Chemises ----
+  {id:'cm1', nom:"Chemise noire", prix:null, image:'images/chemise-noire.jpg', univers:'mode', cat:'Chemises'},
+];
+
+/* Villes de livraison — modifie les villes et les frais comme tu veux.
+   La première option doit rester le retrait en boutique (frais 0). */
+const VILLES = [
+  {label:'Retrait en boutique', prix:0, retrait:true},
+  {label:'Yaoundé',             prix:1000},
+  {label:'Douala',              prix:2000},
+  {label:'Autres villes',       prix:3000},
+];
+
+const CRENEAUX = [
+  'Dès que possible',
+  'Matin (8h – 12h)',
+  'Après-midi (12h – 16h)',
+  'Soir (16h – 19h)',
+  'autre',
+];
+
+const WHATSAPP = '237690117179';
+
+/* ---------------- logique catalogue ---------------- */
+let panier = {}; // id -> quantité
+const fmt = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ') + ' FCFA';
+const prod = id => PRODUITS.find(p=>p.id===id);
+
+function vignette(p, cls){
+  if(p.image){ return `<div class="${cls}"><img src="${p.image}" alt="${p.nom}" loading="lazy"></div>`; }
+  return `<div class="${cls} vide"><span class="ph">Photo à ajouter</span></div>`;
+}
+
+function initUnivers(univers, idFiltres, idGrille){
+  const cats = ['Tout', ...new Set(PRODUITS.filter(p=>p.univers===univers).map(p=>p.cat))];
+  const fz = document.getElementById(idFiltres);
+  fz.innerHTML = cats.map((c,i)=>`<button class="chip${i===0?' actif':''}" data-cat="${c}">${c}</button>`).join('');
+  fz.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+    fz.querySelectorAll('.chip').forEach(x=>x.classList.remove('actif'));
+    ch.classList.add('actif');
+    rendreGrille(univers, ch.dataset.cat, idGrille);
+  }));
+  rendreGrille(univers, 'Tout', idGrille);
+}
+function rendreGrille(univers, cat, idGrille){
+  const items = PRODUITS.filter(p=>p.univers===univers && (cat==='Tout'||p.cat===cat));
+  document.getElementById(idGrille).innerHTML = items.map(p=>{
+    const prixHtml = p.prix===null
+      ? `<span class="carte-prix demande">Prix sur demande</span>`
+      : `<span class="carte-prix">${fmt(p.prix)}</span>`;
+    const boutonHtml = p.prix===null
+      ? `<a class="btn-ajout demande" target="_blank" rel="noopener"
+           href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Bonjour CURT'S, quel est le prix de : " + p.nom + " ?")}">Demander</a>`
+      : `<button class="btn-ajout" onclick="ajouter('${p.id}')">Ajouter</button>`;
+    const badgeCollection = p.collection ? `<span class="carte-collection">${p.collection}</span>` : '';
+    return `
+    <article class="carte">
+      <div style="position:relative">
+        ${vignette(p,'carte-img')}
+        <span class="carte-tag">${p.cat}</span>
+        ${badgeCollection}
+      </div>
+      <div class="carte-corps">
+        <h3 class="carte-nom">${p.nom}</h3>
+        ${p.collection ? `<div class="carte-note">Collection ${p.collection}</div>` : ''}
+        <div class="carte-bas">
+          ${prixHtml}
+          ${boutonHtml}
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+/* ---------------- panier ---------------- */
+function ajouter(id){
+  const p = prod(id);
+  if(p.prix===null) return; // sécurité : un article sans prix ne peut pas rejoindre le panier
+  panier[id]=(panier[id]||0)+1; majCompteur(); rendrePanier(); ouvrirPanier();
+}
+function changer(id,d){ panier[id]=(panier[id]||0)+d; if(panier[id]<=0) delete panier[id]; majCompteur(); rendrePanier(); }
+function retirer(id){ delete panier[id]; majCompteur(); rendrePanier(); }
+function majCompteur(){ document.getElementById('compteur').textContent = Object.values(panier).reduce((a,b)=>a+b,0); }
+
+/* ---------------- mode de livraison (retrait vs villes) ---------------- */
+let villeIndex = 0;
+function rendreModeLiv(){
+  const box = document.getElementById('mode-liv');
+  box.innerHTML = `
+    <button type="button" class="${villeIndex===0?'actif':''}" data-i="0">Retrait boutique</button>
+    <button type="button" class="${villeIndex!==0?'actif':''}" data-i="1">Livraison</button>`;
+  box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    if(b.dataset.i==='0'){ villeIndex = 0; } else if(villeIndex===0){ villeIndex = 1; }
+    rendreModeLiv(); rendrePanier();
+  }));
+  document.getElementById('bloc-ville').style.display = villeIndex===0 ? 'none' : 'block';
+  document.getElementById('bloc-adresse').style.display = villeIndex===0 ? 'none' : 'block';
+}
+
+let positionCapturee = null; // {lat, lng}
+function capturerPosition(){
+  if(!navigator.geolocation){ alert("La géolocalisation n'est pas disponible sur ce navigateur."); return; }
+  const btn = event.currentTarget; const txt = btn.innerHTML;
+  btn.disabled = true; btn.style.opacity = .6;
+  navigator.geolocation.getCurrentPosition(
+    (pos)=>{
+      positionCapturee = {lat:pos.coords.latitude.toFixed(6), lng:pos.coords.longitude.toFixed(6)};
+      document.getElementById('position-ok').classList.add('actif');
+      btn.disabled = false; btn.style.opacity = 1;
+    },
+    ()=>{
+      alert("Impossible de récupérer votre position — vérifiez que la localisation est autorisée, ou indiquez simplement votre adresse dans le champ ci-dessus.");
+      btn.disabled = false; btn.style.opacity = 1;
+    }
+  );
+}
+
+function rendrePanier(){
+  const corps = document.getElementById('tiroir-corps');
+  const ids = Object.keys(panier);
+  if(!ids.length){
+    corps.innerHTML = `<p class="vide-msg">Votre panier est vide.<br>Ajoutez les pièces qui vous font envie.</p>`;
+  } else {
+    corps.innerHTML = ids.map(id=>{
+      const p = prod(id), q = panier[id];
+      const img = p.image ? `<img src="${p.image}" alt="">` : `<span>C</span>`;
+      return `<div class="ligne">
+        <div class="ligne-img">${img}</div>
+        <div class="ligne-info">
+          <div class="ligne-nom">${p.nom}</div>
+          <div class="ligne-prix">${fmt(p.prix)}</div>
+          <div style="display:flex;align-items:center">
+            <span class="qte"><button onclick="changer('${id}',-1)">–</button><span>${q}</span><button onclick="changer('${id}',1)">+</button></span>
+            <button class="ligne-suppr" onclick="retirer('${id}')">Retirer</button>
+          </div>
+        </div>
+        <div style="font-family:var(--serif);font-weight:600">${fmt(p.prix*q)}</div>
+      </div>`;
+    }).join('');
+  }
+  const sous = ids.reduce((s,id)=>s+prod(id).prix*panier[id],0);
+  const liv = villeIndex===0 ? 0 : VILLES[Number(document.getElementById('ville').value)].prix;
+  document.getElementById('sous-total').textContent = fmt(sous);
+  document.getElementById('frais-liv').textContent = fmt(liv);
+  document.getElementById('grand-total').textContent = fmt(sous+liv);
+  document.getElementById('btn-commander').disabled = ids.length===0;
+}
+
+function ouvrirPanier(){ document.getElementById('tiroir').classList.add('ouvert'); document.getElementById('overlay').classList.add('ouvert'); }
+function fermerPanier(){ document.getElementById('tiroir').classList.remove('ouvert'); document.getElementById('overlay').classList.remove('ouvert'); }
+
+function commanderWhatsApp(){
+  const ids = Object.keys(panier);
+  if(!ids.length) return;
+
+  const retrait = villeIndex===0;
+  const ville = retrait ? VILLES[0] : VILLES[Number(document.getElementById('ville').value)];
+  const sous = ids.reduce((s,id)=>s+prod(id).prix*panier[id],0);
+  const adresse = document.getElementById('adresse').value.trim();
+
+  let creneauSel = document.getElementById('creneau').value;
+  if(creneauSel === 'autre'){
+    const autre = document.getElementById('creneau-autre').value.trim();
+    creneauSel = autre || 'À préciser';
+  }
+
+  let msg = "Bonjour CURT'S, je souhaite commander :\n";
+  ids.forEach(id=>{ const p=prod(id),q=panier[id]; msg += `\n• ${q} × ${p.nom} — ${fmt(p.prix*q)}`; });
+  msg += `\n\nSous-total : ${fmt(sous)}`;
+  msg += `\nLivraison (${ville.label}) : ${fmt(ville.prix)}`;
+  msg += `\nTotal : ${fmt(sous+ville.prix)}`;
+
+  msg += `\n\nRécupération : ${retrait ? 'Retrait en boutique' : 'Livraison à ' + ville.label}`;
+  if(!retrait){
+    if(adresse) msg += `\nAdresse : ${adresse}`;
+    if(positionCapturee) msg += `\nPosition GPS : https://maps.google.com/?q=${positionCapturee.lat},${positionCapturee.lng}`;
+  }
+  msg += `\nCréneau souhaité : ${creneauSel}`;
+  msg += `\n\nMerci de me confirmer la disponibilité.`;
+
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+/* ---------------- photo d'inspiration (commande sur mesure) ---------------- */
+let fichierInspi = null;
+function previsualiser(e){
+  const f = e.target.files[0];
+  if(!f) return;
+  fichierInspi = f;
+  const reader = new FileReader();
+  reader.onload = ev=>{
+    document.getElementById('apercu-img').src = ev.target.result;
+    document.getElementById('apercu-nom').textContent = f.name;
+    document.getElementById('apercu-photo').classList.add('actif');
+  };
+  reader.readAsDataURL(f);
+}
+function retirerPhoto(){
+  fichierInspi = null;
+  document.getElementById('fichier-inspi').value = '';
+  document.getElementById('apercu-photo').classList.remove('actif');
+}
+function envoyerInspiration(){
+  const note = document.getElementById('inspi-message').value.trim();
+  let msg = "Bonjour CURT'S, j'ai vu un modèle qui me plaît, je vous envoie la photo juste après ce message.";
+  if(note) msg += `\n\nCe que je souhaite : ${note}`;
+  if(!fichierInspi){
+    msg = "Bonjour CURT'S, j'ai une idée de modèle en tête (pas encore de photo) — pouvons-nous en discuter ?";
+    if(note) msg += `\n\n${note}`;
+  }
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+/* ----- init ----- */
+document.getElementById('ville').innerHTML = VILLES.map((v,i)=>i===0?'':`<option value="${i}">${v.label} — ${fmt(v.prix)}</option>`).join('');
+document.getElementById('creneau').innerHTML = CRENEAUX.map(c=>c==='autre'?`<option value="autre">Autre (préciser)</option>`:`<option value="${c}">${c}</option>`).join('');
+document.getElementById('annee').textContent = new Date().getFullYear();
+rendreModeLiv();
+initUnivers('crochet','filtres-crochet','grille-crochet');
+initUnivers('mode','filtres-mode','grille-mode');
+rendrePanier();
+</script>
+</body>
+</html>
